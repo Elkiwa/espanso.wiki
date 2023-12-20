@@ -2,7 +2,7 @@
 2. `rustup component add llvm-tools-preview`
 3. Check rustc and LLVM version with `rustc --verbose --version`
 ```PowerShell
-PS> rustc --verbose --version
+> rustc --verbose --version
 rustc 1.76.0-nightly (3f28fe133 2023-12-18)
 binary: rustc
 commit-hash: 3f28fe133475ec5faf3413b556bf3cfb0d51336c
@@ -14,13 +14,13 @@ LLVM version: 17.0.6
 5. Ensure that `RUSTFLAGS` environment variable is set up:
 `RUSTFLAGS="-C instrument-coverage"`
 6. (Windows) Change `espanso-clipboard\build.rs` line 34 to `if cfg!(feature = "avoid-gdi") {`
-7. `cargo make`
+7. `cargo build` (TODO: `cargo make build-binary`) 
 8. Ensure each test runs gets its own profile information by defining the `LLVM_PROFILE_FILE` environment variable (%p will be replaced by the process ID, and %m by the binary signature):
 `LLVM_PROFILE_FILE="coverage-%p-%m.profraw"`
-9. `cargo test`
+9. `cargo test` (TODO: `cargo make test-binary`)
 You will see `.profraw` files has been generated in current working directory. This contains the profiling information that grcov will parse, alongside with your binaries.
 10. generate LCOV output
-```Powershell
+```PowerShell
 grcov . -s . --binary-path ./target/debug/ -t lcov --branch --ignore-not-existing -o ./target/debug/lcov.info
 ```
 11. generate HTML report
