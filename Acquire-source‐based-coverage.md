@@ -11,19 +11,19 @@ host: x86_64-pc-windows-msvc
 release: 1.76.0-nightly
 LLVM version: 17.0.6
 ```
-5. Ensure that `RUSTFLAGS` environment variable is set up:
+4. Ensure that `RUSTFLAGS` environment variable is set up:
 `RUSTFLAGS="-C instrument-coverage"`
-6. (Windows) Change `espanso-clipboard\build.rs` line 34 to `if cfg!(feature = "avoid-gdi") {`
-7. `cargo build` (#TODO: `cargo make build-binary`) 
-8. Ensure each test runs gets its own profile information by defining the `LLVM_PROFILE_FILE` environment variable (%p will be replaced by the process ID, and %m by the binary signature):
+5. `cargo build` (#TODO: `cargo make build-binary`) 
+6. Ensure each test runs gets its own profile information by defining the `LLVM_PROFILE_FILE` environment variable (%p will be replaced by the process ID, and %m by the binary signature):
 `LLVM_PROFILE_FILE="coverage-%p-%m.profraw"`
-9. `cargo test` (#TODO: `cargo make test-binary`)
-You will see `.profraw` files has been generated in current working directory. This contains the profiling information that grcov will parse, alongside with your binaries.
-10. generate LCOV output
+7. `cargo test` (#TODO: `cargo make test-binary`)
+- You will see `.profraw` files has been generated in current working directory. This contains the profiling information that grcov will parse, alongside with your binaries.
+- (Windows) You may have to change `espanso-clipboard\build.rs` line 34 to `if cfg!(feature = "avoid-gdi") {` for test failure.
+8. generate LCOV output
 ```PowerShell
 grcov . -s . --binary-path ./target/debug/ -t lcov --branch --ignore-not-existing -o ./target/debug/lcov.info
 ```
-11. generate HTML report
+9. generate HTML report
 - lcov 
 ```Bash
 genhtml -o ./target/debug/coverage/ --show-details --highlight --ignore-errors source --legend ./target/debug/lcov.info
@@ -33,7 +33,7 @@ genhtml -o ./target/debug/coverage/ --show-details --highlight --ignore-errors s
 grcov . -s . --binary-path ./target/debug/ -t html --branch --ignore-not-existing -o ./target/debug/coverage/
 ```
 
-12. #TODO: Upload LCOV output to Codecov
+10. #TODO: Upload LCOV output to Codecov
 # References 
 - [How to generate source-based coverage for a Rust project](https://github.com/mozilla/grcov#example-how-to-generate-source-based-coverage-for-a-rust-project)
 - [rustc - instrument coverage](https://doc.rust-lang.org/rustc/instrument-coverage.html)
